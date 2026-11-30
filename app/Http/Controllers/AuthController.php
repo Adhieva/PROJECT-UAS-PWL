@@ -9,29 +9,37 @@ class AuthController extends Controller
 {
     public function login(Request $request)
     {
-        // 1. Validasi input dengan pesan bahasa Indonesia
         $request->validate([
             'username' => 'required',
             'password' => 'required',
-            'role'     => 'required',
+            'usertype' => 'required|in:admin,kasir',
         ], [
             'username.required' => 'Username wajib diisi.',
             'password.required' => 'Password wajib diisi.',
         ]);
 
-        // 2. DITARUH DI SINI: Cek username, password, dan role sesuai tab yang dipilih
+        // Cek username, password, tipe user sesuai tab, dan akun harus aktif
         if (Auth::attempt([
             'username' => $request->username,
             'password' => $request->password,
-            'role'     => $request->role,
+            'usertype' => $request->usertype,
+            'status'   => 'Aktif',
         ])) {
             $request->session()->regenerate();
             return redirect()->intended('/dashboard');
         }
 
-        // 3. Pesan jika username, password, atau tab role tidak cocok
         return back()->withErrors([
-            'username' => 'Username, password, atau pilihan role Anda salah.',
+            'username' => 'Username, password, atau pilihan peran Anda salah.',
         ])->onlyInput('username');
+    }
+
+    public function logout(Request $request)
+    {
+        Auth::logout();
+        $request->session()->invalidate();
+        $request->session()->regenerateToken();
+
+        return redirect('/');
     }
 }
