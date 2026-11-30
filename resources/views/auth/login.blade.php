@@ -33,6 +33,7 @@
 
         <form method="POST" action="{{ route('login.attempt') }}" class="glass flex flex-col justify-center gap-3.5 p-7">
             @csrf
+            <input type="hidden" name="usertype" :value="tab === 'a' ? 'admin' : 'kasir'">
             <h2 class="!text-[22px]">Masuk ke akun</h2>
 
             <div class="flex gap-5 border-b border-soft">
