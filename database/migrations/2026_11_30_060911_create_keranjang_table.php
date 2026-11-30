@@ -6,20 +6,21 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    /**
-     * Run the migrations.
-     */
     public function up(): void
     {
         Schema::create('keranjang', function (Blueprint $table) {
             $table->id();
+            $table->unsignedBigInteger('user_id');
+            $table->string('jenis');          // p = produk, s = layanan
+            $table->unsignedBigInteger('item_id');
+            $table->string('nama');
+            $table->integer('harga');
+            $table->string('satuan')->nullable();
+            $table->integer('qty');
             $table->timestamps();
         });
     }
 
-    /**
-     * Reverse the migrations.
-     */
     public function down(): void
     {
         Schema::dropIfExists('keranjang');

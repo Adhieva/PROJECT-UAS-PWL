@@ -6,20 +6,21 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    /**
-     * Run the migrations.
-     */
     public function up(): void
     {
         Schema::create('transaksi', function (Blueprint $table) {
             $table->id();
+            $table->string('kode');
+            $table->date('tanggal');
+            $table->string('jam');
+            $table->string('kasir');
+            $table->string('metode')->default('Cash');
+            $table->integer('total');
+            $table->integer('dibayar');
             $table->timestamps();
         });
     }
 
-    /**
-     * Reverse the migrations.
-     */
     public function down(): void
     {
         Schema::dropIfExists('transaksi');
