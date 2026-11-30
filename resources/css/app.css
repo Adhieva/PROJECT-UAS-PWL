@@ -1,9 +1,135 @@
 @import 'tailwindcss';
-@source "../views";
-@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
-@source '../../storage/framework/views/*.php';
 
-@theme {
-    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
-        'Segoe UI Symbol', 'Noto Color Emoji';
+:root {
+    --bg: #EEF1F6;
+    --text: #0C1B33;
+    --card: rgba(255, 255, 255, .62);
+    --solid: #fff;
+    --btn: #16294A;
+    --bt: #fff;
+    --muted: #55627A;
+    --line: rgba(255, 255, 255, .8);
+    --soft: rgba(22, 41, 74, .08);
+    --field: #8793A8;
+    --sh: 0 8px 32px rgba(12, 27, 51, .10);
+    --red: #8F1D14;
+    color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --bg: #0A1426;
+        --text: #EEF1F6;
+        --card: rgba(30, 48, 82, .55);
+        --solid: #14233F;
+        --btn: #8FB4E3;
+        --bt: #0C1B33;
+        --muted: #B9C6DA;
+        --line: rgba(143, 180, 227, .22);
+        --soft: rgba(143, 180, 227, .12);
+        --field: #55627A;
+        --sh: 0 8px 32px rgba(0, 0, 0, .35);
+        --red: #FF8E84;
+        color-scheme: dark;
+    }
+}
+
+/* Token -> utilitas Tailwind (bg-card, text-muted, border-line, dst.) */
+@theme inline {
+    --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+    --color-page: var(--bg);
+    --color-ink: var(--text);
+    --color-card: var(--card);
+    --color-solid: var(--solid);
+    --color-btn: var(--btn);
+    --color-btn-text: var(--bt);
+    --color-muted: var(--muted);
+    --color-line: var(--line);
+    --color-soft: var(--soft);
+    --color-field: var(--field);
+    --color-danger: var(--red);
+    --color-accent: #8FB4E3;
+    --color-nav: #0C1B33;
+    --color-navon: #2C4A7C;
+    --shadow-glass: var(--sh);
+}
+
+@layer base {
+    html {
+        scroll-padding-top: env(safe-area-inset-top, 0px);
+    }
+
+    body {
+        min-height: 100vh;
+        color: var(--text);
+        font: 14px/1.45 'Plus Jakarta Sans', system-ui, sans-serif;
+        background:
+            radial-gradient(55% 45% at 8% 0, rgba(143, 180, 227, .6), transparent),
+            radial-gradient(45% 40% at 96% 18%, rgba(44, 74, 124, .4), transparent),
+            radial-gradient(60% 45% at 50% 100%, rgba(143, 180, 227, .4), transparent),
+            var(--bg);
+        background-attachment: fixed;
+    }
+
+    h1 { margin: 6px 0 4px; font-size: 22px; font-weight: 800; letter-spacing: -.02em; }
+    @media (min-width: 768px) { h1 { font-size: 26px; } }
+    h2 { font-size: 16px; font-weight: 700; }
+
+    [x-cloak] { display: none !important; }
+}
+
+/* ===== Komponen yang dipakai berulang ===== */
+@layer components {
+    .glass {
+        @apply bg-card border border-line rounded-3xl shadow-glass backdrop-blur-[18px] backdrop-saturate-150;
+    }
+
+    .btn {
+        @apply inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-full border border-transparent bg-btn px-[18px] font-bold text-btn-text no-underline;
+    }
+    .btn-outline {
+        @apply inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-full border border-field bg-transparent px-[18px] font-bold text-ink no-underline;
+    }
+    .btn-danger {
+        @apply inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-full border border-danger bg-transparent px-[18px] font-bold text-danger no-underline;
+    }
+    .btn:disabled, .btn-outline:disabled { @apply cursor-not-allowed opacity-50; }
+
+    .field {
+        @apply h-11 min-w-0 rounded-[14px] border border-field bg-solid px-3.5 text-ink placeholder:text-muted;
+    }
+    .label {
+        @apply flex flex-col gap-1.5 font-semibold;
+    }
+    .tag {
+        @apply rounded-full bg-soft px-3 py-1 font-semibold;
+    }
+    .list-row {
+        @apply flex flex-wrap items-center gap-3 border-b border-soft px-3.5 py-3 last:border-0 md:px-[18px];
+    }
+    .pad {
+        @apply flex flex-col gap-3 p-[18px];
+    }
+    .stat {
+        @apply flex flex-col gap-1.5 p-[18px];
+    }
+}
+
+/* ===== Halaman login ===== */
+.login-page { position: relative; overflow: hidden; }
+.login-page::before {
+    content: "";
+    position: absolute;
+    left: -10%; right: -10%; bottom: -10%;
+    height: 52%;
+    background: linear-gradient(100deg, rgba(143, 180, 227, .55), rgba(44, 74, 124, .35), rgba(143, 180, 227, .45));
+    border-radius: 50% 50% 0 0 / 90% 90% 0 0;
+    filter: blur(28px);
+    pointer-events: none;
+}
+.brand-title {
+    background: linear-gradient(120deg, #2C4A7C, #8FB4E3);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
 }

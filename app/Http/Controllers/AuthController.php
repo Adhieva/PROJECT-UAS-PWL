@@ -29,7 +29,6 @@ class AuthController extends Controller
             return redirect()->intended('/dashboard');
         }
 
-        // 3. Pesan jika username, password, atau tab role tidak cocok
         return back()->withErrors([
             'username' => 'Username, password, atau pilihan role Anda salah.',
         ])->onlyInput('username');
