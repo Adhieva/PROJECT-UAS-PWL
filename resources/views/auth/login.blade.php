@@ -52,6 +52,8 @@
             @endif
 
             <button type="submit" class="btn min-h-[46px] bg-linear-to-r from-accent to-navon !text-white">Masuk</button>
+            @if (app()->isLocal())
+            @endif
         </form>
     </div>
 </div>

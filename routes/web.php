@@ -24,4 +24,3 @@ Route::prefix('admin')->name('admin.')->group(function () {
     Route::get('/kasirs', [Admin\KasirController::class, 'index'])->name('kasirs.index');
     Route::get('/laporan', [Admin\ReportController::class, 'index'])->name('report.index');
 });
-
