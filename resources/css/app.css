@@ -1,5 +1,9 @@
 @import 'tailwindcss';
 
+<<<<<<< HEAD
+=======
+/* ===== Design tokens (sesuai prototype: terang & gelap otomatis) ===== */
+>>>>>>> 1f2644e0aa1a3be7a6847807a151c79b78a55545
 :root {
     --bg: #EEF1F6;
     --text: #0C1B33;
