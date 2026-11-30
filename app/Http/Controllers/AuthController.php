@@ -34,4 +34,13 @@ class AuthController extends Controller
             'username' => 'Username, password, atau pilihan role Anda salah.',
         ])->onlyInput('username');
     }
+
+     public function logout(Request $request)
+    {
+        Auth::logout();
+        $request->session()->invalidate();
+        $request->session()->regenerateToken();
+
+        return redirect('/');
+    }
 }
