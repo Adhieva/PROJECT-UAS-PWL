@@ -1,3 +1,6 @@
-<div>
-    <!-- Always remember that you are absolutely unique. Just like everyone else. - Margaret Mead -->
-</div>
+@extends('layouts.app')
+@section('title', 'Riwayat dan laporan')
+@section('heading', 'Riwayat dan laporan')
+
+@section('content')
+@endsection
