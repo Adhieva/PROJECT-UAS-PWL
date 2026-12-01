@@ -25,8 +25,11 @@ class AuthController extends Controller
             'usertype' => $request->usertype,
             'status'   => 'Aktif',
         ])) {
-            $request->session()->regenerate();
-            return redirect()->intended('/dashboard');
+                $request->session()->regenerate();
+                if (Auth::user()->usertype === 'admin') {
+                    return redirect()->intended(route('admin.dashboard'));
+                }
+                return redirect('/');
         }
 
         return back()->withErrors([
