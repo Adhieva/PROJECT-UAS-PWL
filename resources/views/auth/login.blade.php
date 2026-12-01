@@ -26,7 +26,7 @@
     <div class="relative mx-auto grid w-full max-w-[1040px] items-center gap-5 md:grid-cols-[1fr_400px] md:gap-10">
         <div>
             <small class="font-bold tracking-[.2em] text-muted">SELAMAT DATANG DI</small>
-            <h1 class="brand-title !my-2.5 !mb-3.5 !text-[46px] !leading-[.95] !tracking-[-.04em] md:!text-[76px]">Cahaya<br>Surya</h1>
+            <h1 class="brand-title !my-2.5 !mb-3.5 !pb-2 !text-[46px] !leading-[1.05] !tracking-[-.04em] md:!text-[76px]">Cahaya<br>Surya</h1>
             <p class="font-semibold text-muted">Fotokopi · Alat tulis · Cash</p>
         </div>
 
