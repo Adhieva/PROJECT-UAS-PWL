@@ -26,7 +26,7 @@
         <div class="ml-auto flex items-center gap-2.5 leading-tight md:ml-0">
             <span class="hidden text-right md:block">
                 <b>{{ $user?->name ?? 'Admin' }}</b>
-                <small class="block text-muted">{{ ($user?->role ?? 'admin') === 'admin' ? 'Administrator' : 'Kasir' }}</small>
+                <small class="block text-muted">{{ ($user?->usertype ?? 'admin') === 'admin' ? 'Administrator' : 'Kasir' }}</small>
             </span>
             <form method="POST" action="{{ route('logout') }}">
                 @csrf

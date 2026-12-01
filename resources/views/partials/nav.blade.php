@@ -1,5 +1,5 @@
 @php
-    $menu = (auth()->user()?->role ?? 'admin') === 'admin'
+    $menu = (auth()->user()?->usertype ?? 'admin') === 'admin'
         ? [
             ['Dashboard', 'admin.dashboard', 'home', 'admin.dashboard'],
             ['Produk', 'admin.products.index', 'box', 'admin.products.*'],
