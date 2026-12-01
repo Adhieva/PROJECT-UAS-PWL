@@ -1,6 +1,3 @@
-@extends('layouts.app')
-@section('title', 'Data produk')
-@section('heading', 'Data produk')
-
-@section('content')
-@endsection
+<div>
+    <!-- Always remember that you are absolutely unique. Just like everyone else. - Margaret Mead -->
+</div>
