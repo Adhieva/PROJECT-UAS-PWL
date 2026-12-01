@@ -34,6 +34,6 @@ Route::middleware('auth')->group(function () {
         // Lainnya
         Route::get('/services', [Admin\ServiceController::class, 'index'])->name('services.index');
         Route::get('/kasirs', [Admin\KasirController::class, 'index'])->name('kasirs.index');
-        Route::get('/laporan', [Admin\ReportController::class, 'index'])->name('report.index');
+        Route::get('/laporan', [Admin\LaporanController::class, 'index'])->name('report.index');
     });
 });
