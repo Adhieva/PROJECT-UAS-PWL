@@ -1,9 +1,6 @@
 @import 'tailwindcss';
 
-<<<<<<< HEAD
-=======
-/* ===== Design tokens (sesuai prototype: terang & gelap otomatis) ===== */
->>>>>>> 1f2644e0aa1a3be7a6847807a151c79b78a55545
+/* ===== Warna dasar ===== */
 :root {
     --bg: #EEF1F6;
     --text: #0C1B33;
@@ -18,24 +15,6 @@
     --sh: 0 8px 32px rgba(12, 27, 51, .10);
     --red: #8F1D14;
     color-scheme: light;
-}
-
-@media (prefers-color-scheme: dark) {
-    :root {
-        --bg: #0A1426;
-        --text: #EEF1F6;
-        --card: rgba(30, 48, 82, .55);
-        --solid: #14233F;
-        --btn: #8FB4E3;
-        --bt: #0C1B33;
-        --muted: #B9C6DA;
-        --line: rgba(143, 180, 227, .22);
-        --soft: rgba(143, 180, 227, .12);
-        --field: #55627A;
-        --sh: 0 8px 32px rgba(0, 0, 0, .35);
-        --red: #FF8E84;
-        color-scheme: dark;
-    }
 }
 
 /* Token -> utilitas Tailwind (bg-card, text-muted, border-line, dst.) */
