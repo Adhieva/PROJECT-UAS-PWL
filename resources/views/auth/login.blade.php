@@ -12,13 +12,12 @@
 </head>
 <body>
 <div class="login-page flex min-h-screen flex-col gap-[3vh] px-5 py-[22px] md:gap-[6vh]"
-     x-data="{
+    x-data="{
         tab: 'a',
         u: @js(old('username', '')),
         p: '',
-        demo: @js(app()->isLocal() ? ['a' => ['admin', 'admin123'], 'k' => ['sari', 'kasir123']] : null),
-        pick(t) { this.tab = t; if (this.demo) { [this.u, this.p] = this.demo[t]; } }
-     }">
+        pick(t) { this.tab = t; }
+    }">
     <div class="relative flex items-center gap-2.5">
         <i class="grid size-9 place-items-center rounded-xl bg-linear-to-br from-accent to-navon text-[13px] font-extrabold not-italic text-white">CS</i>
         <b>Fotokopi Cahaya Surya</b>
