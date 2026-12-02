@@ -32,8 +32,8 @@ Route::middleware('auth')->group(function () {
         Route::delete('/kategori/{kategori}', [Admin\KategoriController::class, 'destroy'])->name('categories.destroy');
 
         // Lainnya
-        Route::get('/services', [Admin\ServiceController::class, 'index'])->name('services.index');
-        Route::get('/kasirs', [Admin\KasirController::class, 'index'])->name('kasirs.index');
+        Route::get('/layanan', [Admin\LayananController::class, 'index'])->name('layanan.index');
+        Route::get('/kasir', [Admin\KasirController::class, 'index'])->name('kasir.index');
         Route::get('/laporan', [Admin\ReportController::class, 'index'])->name('report.index');
     });
 });
