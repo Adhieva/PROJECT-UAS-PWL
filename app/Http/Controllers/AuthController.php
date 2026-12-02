@@ -26,11 +26,11 @@ class AuthController extends Controller
             'status'   => 'Aktif',
         ])) {
                 $request->session()->regenerate();
-                if (Auth::user()->usertype === 'admin') {
-                    return redirect()->intended(route('admin.dashboard'));
-                }
-                return redirect('/');
-        }
+
+                return Auth::user()->usertype === 'admin'
+                    ? redirect()->intended(route('admin.dashboard'))
+                    : redirect()->intended(route('kasir.katalog'));
+                        }
 
         return back()->withErrors([
             'username' => 'Username, password, atau pilihan peran Anda salah.',

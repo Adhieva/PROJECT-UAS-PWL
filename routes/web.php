@@ -2,13 +2,17 @@
 
 use App\Http\Controllers\Admin;
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\Kasir;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
-    if (auth()->check() && auth()->user()->usertype === 'admin') {
-        return redirect()->route('admin.dashboard');
+    if (! auth()->check()) {
+        return redirect()->route('login');
     }
-    return redirect()->route('login');
+
+    return auth()->user()->usertype === 'admin'
+        ? redirect()->route('admin.dashboard')
+        : redirect()->route('kasir.katalog');
 });
 
 Route::get('/login', fn () => view('auth.login'))->name('login');
@@ -17,6 +21,7 @@ Route::post('/login', [AuthController::class, 'login'])->name('login.attempt');
 Route::middleware('auth')->group(function () {
     Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
+    // Khusus admin
     Route::middleware('admin')->prefix('admin')->name('admin.')->group(function () {
         Route::get('/dashboard', [Admin\DashboardController::class, 'index'])->name('dashboard');
 
@@ -35,5 +40,15 @@ Route::middleware('auth')->group(function () {
         Route::get('/layanan', [Admin\LayananController::class, 'index'])->name('layanan.index');
         Route::get('/kasir', [Admin\KasirController::class, 'index'])->name('kasir.index');
         Route::get('/laporan', [Admin\ReportController::class, 'index'])->name('report.index');
+    });
+
+    // Khusus kasir
+    Route::middleware('kasir')->prefix('kasir')->name('kasir.')->group(function () {
+        Route::get('/katalog', [Kasir\KatalogController::class, 'index'])->name('katalog');
+        Route::post('/keranjang', [Kasir\KeranjangController::class, 'add'])->name('cart.add');
+
+        // Halaman sementara, belum dibuat fiturnya
+        Route::view('/transaksi', 'kasir.kosong', ['judul' => 'Transaksi'])->name('cart.index');
+        Route::view('/riwayat', 'kasir.kosong', ['judul' => 'Riwayat'])->name('history');
     });
 });

@@ -8,7 +8,7 @@
             ['Laporan', 'admin.report.index', 'chart', 'admin.report.*'],
         ]
         : [
-            ['Katalog', 'kasir.catalog', 'bag', 'kasir.catalog'],
+            ['Katalog', 'kasir.katalog', 'bag', 'kasir.katalog'],
             ['Transaksi', 'kasir.cart.index', 'cart', 'kasir.cart.*'],
             ['Riwayat', 'kasir.history', 'clock', 'kasir.history'],
         ];
