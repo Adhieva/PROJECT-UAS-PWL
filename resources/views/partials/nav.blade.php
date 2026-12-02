@@ -5,7 +5,7 @@
             ['Produk', 'admin.products.index', 'box', 'admin.products.*'],
             ['Layanan', 'admin.services.index', 'print', 'admin.services.*'],
             ['Kasir', 'admin.kasirs.index', 'users', 'admin.kasirs.*'],
-            ['Laporan', 'admin.report.index', 'chart', 'admin.report.*'],
+            ['Laporan', 'admin.Laporan.index', 'chart', 'admin.Laporan.*'],
         ]
         : [
             ['Katalog', 'kasir.catalog', 'bag', 'kasir.catalog'],

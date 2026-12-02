@@ -34,6 +34,8 @@ Route::middleware('auth')->group(function () {
         // Lainnya
         Route::get('/services', [Admin\ServiceController::class, 'index'])->name('services.index');
         Route::get('/kasirs', [Admin\KasirController::class, 'index'])->name('kasirs.index');
-        Route::get('/laporan', [Admin\LaporanController::class, 'index'])->name('report.index');
+        Route::get('/laporan', [Admin\LaporanController::class, 'index'])->name('Laporan.index');
+        Route::get('/laporan/export/pdf', [Admin\LaporanController::class, 'exportPdf'])->name('Laporan.pdf');
+        Route::get('/laporan/export/excel', [Admin\LaporanController::class, 'exportExcel'])->name('Laporan.excel');
     });
 });
