@@ -2,13 +2,12 @@ import Alpine from 'alpinejs';
 
 window.Alpine = Alpine;
 
-/** Format rupiah di sisi browser (dipakai x-text di katalog kasir). */
-window.rp = (n) => 'Rp ' + Math.round(Number(n) || 0).toLocaleString('id-ID');
+// Format rupiah di sisi browser (dipakai katalog dan halaman transaksi).
+window.rp = (n) => 'Rp ' + new Intl.NumberFormat('id-ID').format(n);
 
 /**
  * Modal tambah/edit + konfirmasi hapus (dipakai di Produk, Layanan, Kasir).
- * cfg: { storeUrl, blank, old, errorMessage, catUrl?, categories? }
- * catUrl + categories hanya dipakai halaman Produk (tambah kategori lewat fetch).
+ * cfg: { storeUrl, blank, old, errorMessage }
  */
 Alpine.data('crudForm', (cfg) => ({
     open: false,
@@ -17,11 +16,6 @@ Alpine.data('crudForm', (cfg) => ({
     data: { ...cfg.blank },
     err: '',
     del: { open: false, name: '', url: '' },
-
-    // Khusus halaman Produk
-    categories: cfg.categories ?? [],
-    newCat: '',
-    preview: null,
 
     init() {
         // Jika validasi server gagal, buka lagi modal dengan isian sebelumnya.
@@ -39,7 +33,6 @@ Alpine.data('crudForm', (cfg) => ({
         this.action = cfg.storeUrl;
         this.data = { ...cfg.blank };
         this.err = '';
-        this.resetFile(null);
         this.open = true;
     },
 
@@ -48,7 +41,6 @@ Alpine.data('crudForm', (cfg) => ({
         this.action = url;
         this.data = { ...cfg.blank, ...item };
         this.err = '';
-        this.resetFile(item.image_url ?? null);
         this.open = true;
     },
 
@@ -58,54 +50,6 @@ Alpine.data('crudForm', (cfg) => ({
 
     digits(field) {
         this.data[field] = String(this.data[field] ?? '').replace(/\D/g, '');
-    },
-
-    /** Kosongkan input file & atur gambar pratinjau awal. */
-    resetFile(url) {
-        this.preview = url;
-        this.$nextTick(() => {
-            const input = this.$root.querySelector('input[type=file]');
-            if (input) input.value = '';
-        });
-    },
-
-    previewFile(event) {
-        const file = event.target.files?.[0];
-        this.preview = file ? URL.createObjectURL(file) : (this.data.image_url ?? null);
-    },
-
-    /** Tambah kategori baru tanpa menutup modal produk. */
-    async addCategory() {
-        const nama = this.newCat.trim();
-        if (!nama) {
-            this.err = 'Nama kategori baru wajib diisi.';
-            return;
-        }
-
-        try {
-            const res = await fetch(cfg.catUrl, {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json',
-                    'Accept': 'application/json',
-                    'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]')?.content ?? '',
-                },
-                body: JSON.stringify({ nama_kategori: nama }),
-            });
-            const json = await res.json();
-
-            if (!res.ok) {
-                this.err = json.errors?.nama_kategori?.[0] ?? json.message ?? 'Gagal menambah kategori.';
-                return;
-            }
-
-            this.categories.push(json);
-            this.data.kategori_id = json.id;
-            this.newCat = '';
-            this.err = '';
-        } catch (e) {
-            this.err = 'Gagal menambah kategori.';
-        }
     },
 }));
 
