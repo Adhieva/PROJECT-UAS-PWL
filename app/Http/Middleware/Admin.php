@@ -15,6 +15,10 @@ class Admin
      */
     public function handle(Request $request, Closure $next): Response
     {
+        if ($request->user()?->usertype !== 'admin') {
+            abort(403, 'Halaman ini khusus admin.');
+        }
+
         return $next($request);
     }
 }
