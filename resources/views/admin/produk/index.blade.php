@@ -67,7 +67,8 @@
             </label>
 
             <label class="label">Gambar produk
-                <input type="file" name="image" accept="image/*" @change="previewFile($event)" class="field !p-2.5">
+                <input type="file" name="image" accept="image/*" @change="previewFile($event)"
+                    class="field !p-2.5 file:mr-3 file:cursor-pointer file:rounded-full file:border-0 file:bg-soft file:px-3.5 file:py-1 file:font-semibold file:text-ink">
             </label>
             <template x-if="preview">
                 <img :src="preview" alt="Pratinjau" class="h-[150px] w-full rounded-[14px] bg-soft object-contain">

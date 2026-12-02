@@ -10,6 +10,11 @@ class KategoriController extends Controller
 {
     public function store(Request $request)
     {
+        // Modal produk mengirim isian "name"; samakan dengan kolom nama_kategori
+        if ($request->has('name') && ! $request->has('nama_kategori')) {
+            $request->merge(['nama_kategori' => $request->input('name')]);
+        }
+
         $kategori = Kategori::create($this->validasi($request));
 
         // Dipanggil lewat fetch() dari modal produk ("Tambah kategori").

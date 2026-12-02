@@ -79,6 +79,7 @@ class ProdukController extends Controller
             'image.uploaded'       => 'Gambar gagal diunggah (ukuran terlalu besar).',
         ]);
 
+        // Isian form bernama "image", tapi kolom di database bernama "gambar".
         unset($data['image']);
 
         if ($request->hasFile('image')) {
