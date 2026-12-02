@@ -25,8 +25,8 @@
             <a href="{{ route('admin.Laporan.index', ['periode' => $key]) }}" @class(['btn' => $periode === $key, 'btn-outline' => $periode !== $key])>{{ $label }}</a>
         @endforeach
         <span class="flex-1"></span>
-        <a href="{{ route('admin.report.pdf', ['periode' => $periode]) }}" class="btn">Export PDF</a>
-        <a href="{{ route('admin.report.excel', ['periode' => $periode]) }}" class="btn">Export Excel</a>
+        <a href="{{ route('admin.Laporan.pdf', ['periode' => $periode]) }}" class="btn">Export PDF</a>
+        <a href="{{ route('admin.Laporan.excel', ['periode' => $periode]) }}" class="btn">Export Excel</a>
     </div>
 
     <div class="grid grid-cols-[repeat(auto-fill,minmax(min(100%,190px),1fr))] gap-3.5">
