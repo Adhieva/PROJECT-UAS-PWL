@@ -3,8 +3,8 @@
         ? [
             ['Dashboard', 'admin.dashboard', 'home', 'admin.dashboard'],
             ['Produk', 'admin.products.index', 'box', 'admin.products.*'],
-            ['Layanan', 'admin.services.index', 'print', 'admin.services.*'],
-            ['Kasir', 'admin.kasirs.index', 'users', 'admin.kasirs.*'],
+            ['Layanan', 'admin.layanan.index', 'print', 'admin.layanan.*'],
+            ['Kasir', 'admin.kasir.index', 'users', 'admin.kasir.*'],
             ['Laporan', 'admin.report.index', 'chart', 'admin.report.*'],
         ]
         : [

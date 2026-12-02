@@ -4,10 +4,10 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 
-class ServiceController extends Controller
+class LayananController extends Controller
 {
     public function index()
     {
-        return view('admin.services.index');
+        return view('admin.layanan.index');
     }
 }

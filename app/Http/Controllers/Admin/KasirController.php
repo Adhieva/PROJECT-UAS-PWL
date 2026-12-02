@@ -8,6 +8,6 @@ class KasirController extends Controller
 {
     public function index()
     {
-        return view('admin.kasirs.index');
+        return view('admin.kasir.index');
     }
 }
