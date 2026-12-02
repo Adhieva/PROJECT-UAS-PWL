@@ -19,7 +19,7 @@ Route::get('/login', fn () => view('auth.login'))->name('login');
 Route::post('/login', [AuthController::class, 'login'])->name('login.attempt');
 
 Route::middleware('auth')->group(function () {
-    Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
+    Route::get('/logout', [AuthController::class, 'logout'])->name('logout');
 
     // Khusus admin
     Route::middleware('admin')->prefix('admin')->name('admin.')->group(function () {
