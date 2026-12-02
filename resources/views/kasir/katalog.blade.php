@@ -39,7 +39,7 @@
                     <input type="hidden" name="kind" value="p">
                     <input type="hidden" name="id" value="{{ $p->id }}">
                     <x-thumb :product="$p" :large="true" />
-                    <span class="text-muted">{{ $p->category->name }}</span>
+                    <span class="text-muted">{{ $p->category?->name ?? '-' }}</span>
                     <b class="min-h-[2.9em]">{{ $p->name }}</b>
                     <b class="text-[17px]">{{ rupiah($p->price) }}</b>
                     <span class="text-muted">Stok: {{ $p->stock }}</span>

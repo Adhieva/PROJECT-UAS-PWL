@@ -15,11 +15,13 @@ Route::get('/', function () {
         : redirect()->route('kasir.katalog');
 });
 
-Route::get('/login', fn () => view('auth.login'))->name('login');
-Route::post('/login', [AuthController::class, 'login'])->name('login.attempt');
+Route::middleware('guest')->group(function () {
+    Route::get('/login', fn () => view('auth.login'))->name('login');
+    Route::post('/login', [AuthController::class, 'login'])->name('login.attempt');
+});
 
 Route::middleware('auth')->group(function () {
-    Route::get('/logout', [AuthController::class, 'logout'])->name('logout');
+    Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
     // Khusus admin
     Route::middleware('admin')->prefix('admin')->name('admin.')->group(function () {
@@ -36,10 +38,22 @@ Route::middleware('auth')->group(function () {
         Route::put('/kategori/{kategori}', [Admin\KategoriController::class, 'update'])->name('categories.update');
         Route::delete('/kategori/{kategori}', [Admin\KategoriController::class, 'destroy'])->name('categories.destroy');
 
-        // Lainnya
-        Route::resource('layanan', Admin\LayananController::class)->only(['index', 'store', 'update', 'destroy']);
-        Route::resource('kasir', Admin\KasirController::class)->only(['index', 'store', 'update', 'destroy']);
-        Route::get('/laporan', [Admin\ReportController::class, 'index'])->name('report.index');
+        // Layanan
+        Route::get('/layanan', [Admin\LayananController::class, 'index'])->name('layanan.index');
+        Route::post('/layanan', [Admin\LayananController::class, 'store'])->name('layanan.store');
+        Route::put('/layanan/{layanan}', [Admin\LayananController::class, 'update'])->name('layanan.update');
+        Route::delete('/layanan/{layanan}', [Admin\LayananController::class, 'destroy'])->name('layanan.destroy');
+
+        // User kasir
+        Route::get('/kasir', [Admin\KasirController::class, 'index'])->name('kasir.index');
+        Route::post('/kasir', [Admin\KasirController::class, 'store'])->name('kasir.store');
+        Route::put('/kasir/{kasir}', [Admin\KasirController::class, 'update'])->name('kasir.update');
+        Route::delete('/kasir/{kasir}', [Admin\KasirController::class, 'destroy'])->name('kasir.destroy');
+
+        // Laporan
+        Route::get('/laporan', [Admin\LaporanController::class, 'index'])->name('laporan.index');
+        Route::get('/laporan/pdf', [Admin\LaporanController::class, 'exportPdf'])->name('laporan.pdf');
+        Route::get('/laporan/excel', [Admin\LaporanController::class, 'exportExcel'])->name('laporan.excel');
     });
 
     // Khusus kasir

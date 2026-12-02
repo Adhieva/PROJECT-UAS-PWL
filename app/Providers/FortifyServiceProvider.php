@@ -21,7 +21,10 @@ class FortifyServiceProvider extends ServiceProvider
      */
     public function register(): void
     {
-        //
+        // Aplikasi ini memakai login sendiri (AuthController, kolom username),
+        // jadi route bawaan Fortify (/login, /logout, /register, dst.) dimatikan
+        // supaya tidak bentrok dengan route di routes/web.php.
+        Fortify::ignoreRoutes();
     }
 
     /**
@@ -43,11 +46,6 @@ class FortifyServiceProvider extends ServiceProvider
 
         RateLimiter::for('two-factor', function (Request $request) {
             return Limit::perMinute(5)->by($request->session()->get('login.id'));
-        });
-
-        //login
-        Fortify::loginView(function(){
-            return view('auth.login');
         });
 
         RateLimiter::for('passkeys', function (Request $request) {
