@@ -2,12 +2,13 @@ import Alpine from 'alpinejs';
 
 window.Alpine = Alpine;
 
-/** Format rupiah: 12500 -> Rp12.500 */
-window.rp = (n) => 'Rp' + String(Math.round(Number(n) || 0)).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+/** Format rupiah di sisi browser (dipakai x-text di katalog kasir). */
+window.rp = (n) => 'Rp ' + Math.round(Number(n) || 0).toLocaleString('id-ID');
 
 /**
  * Modal tambah/edit + konfirmasi hapus (dipakai di Produk, Layanan, Kasir).
- * cfg: { storeUrl, blank, old, errorMessage, categories?, catUrl? }
+ * cfg: { storeUrl, blank, old, errorMessage, catUrl?, categories? }
+ * catUrl + categories hanya dipakai halaman Produk (tambah kategori lewat fetch).
  */
 Alpine.data('crudForm', (cfg) => ({
     open: false,
@@ -36,7 +37,7 @@ Alpine.data('crudForm', (cfg) => ({
         this.action = cfg.storeUrl;
         this.data = { ...cfg.blank };
         this.err = '';
-        this.preview = '';
+        this.resetFile(null);
         this.open = true;
     },
 
@@ -57,44 +58,49 @@ Alpine.data('crudForm', (cfg) => ({
         this.data[field] = String(this.data[field] ?? '').replace(/\D/g, '');
     },
 
-    previewFile(event) {
-        const file = event.target.files[0];
-        if (!file) return;
-        if (!file.type.startsWith('image/')) {
-            this.err = 'File harus berupa gambar.';
-            event.target.value = '';
-            return;
-        }
-        this.err = '';
-        this.preview = URL.createObjectURL(file);
+    /** Kosongkan input file & atur gambar pratinjau awal. */
+    resetFile(url) {
+        this.preview = url;
+        this.$nextTick(() => {
+            const input = this.$root.querySelector('input[type=file]');
+            if (input) input.value = '';
+        });
     },
 
+    previewFile(event) {
+        const file = event.target.files?.[0];
+        this.preview = file ? URL.createObjectURL(file) : (this.data.image_url ?? null);
+    },
+
+    /** Tambah kategori baru tanpa menutup modal produk. */
     async addCategory() {
-        const name = this.newCat.trim();
-        if (!name) {
-            this.err = 'Nama kategori wajib diisi.';
+        const nama = this.newCat.trim();
+        if (!nama) {
+            this.err = 'Nama kategori baru wajib diisi.';
             return;
         }
+
         try {
             const res = await fetch(cfg.catUrl, {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',
-                    Accept: 'application/json',
-                    'X-CSRF-TOKEN': document.querySelector('meta[name=csrf-token]').content,
+                    'Accept': 'application/json',
+                    'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]')?.content ?? '',
                 },
-                body: JSON.stringify({ name, nama_kategori: name }),
+                body: JSON.stringify({ nama_kategori: nama }),
             });
             const json = await res.json();
+
             if (!res.ok) {
-                this.err = json.errors?.nama_kategori?.[0] || json.errors?.name?.[0] || 'Gagal menambah kategori.';
+                this.err = json.errors?.nama_kategori?.[0] ?? json.message ?? 'Gagal menambah kategori.';
                 return;
             }
+
             this.categories.push(json);
-            this.data.category_id = json.id;
+            this.data.kategori_id = json.id;
             this.newCat = '';
             this.err = '';
-            window.dispatchEvent(new CustomEvent('toast', { detail: 'Kategori berhasil ditambahkan' }));
         } catch (e) {
             this.err = 'Gagal menambah kategori.';
         }

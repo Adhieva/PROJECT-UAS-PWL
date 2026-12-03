@@ -1,8 +1,9 @@
-<?php
+﻿<?php
 
 use App\Http\Controllers\Admin;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\Kasir;
+use App\Http\Controllers\StrukController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -22,6 +23,9 @@ Route::middleware('guest')->group(function () {
 
 Route::middleware('auth')->group(function () {
     Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
+
+    // Struk: admin boleh semua, kasir hanya transaksinya sendiri (dicek di controller)
+    Route::get('/struk/{transaksi}', [StrukController::class, 'show'])->name('receipt');
 
     // Khusus admin
     Route::middleware('admin')->prefix('admin')->name('admin.')->group(function () {
@@ -48,7 +52,7 @@ Route::middleware('auth')->group(function () {
         Route::get('/kasir', [Admin\KasirController::class, 'index'])->name('kasir.index');
         Route::post('/kasir', [Admin\KasirController::class, 'store'])->name('kasir.store');
         Route::put('/kasir/{kasir}', [Admin\KasirController::class, 'update'])->name('kasir.update');
-        Route::delete('/kasir/{kasir}', [Admin\KasirController::class, 'destroy'])->name('kasir.destroy');
+               Route::delete('/kasir/{kasir}', [Admin\KasirController::class, 'destroy'])->name('kasir.destroy');
 
         // Laporan
         Route::get('/laporan', [Admin\LaporanController::class, 'index'])->name('laporan.index');
@@ -61,8 +65,13 @@ Route::middleware('auth')->group(function () {
         Route::get('/katalog', [Kasir\KatalogController::class, 'index'])->name('katalog');
         Route::post('/keranjang', [Kasir\KeranjangController::class, 'add'])->name('cart.add');
 
-        // Halaman sementara, belum dibuat fiturnya
-        Route::view('/transaksi', 'kasir.kosong', ['judul' => 'Transaksi'])->name('cart.index');
-        Route::view('/riwayat', 'kasir.kosong', ['judul' => 'Riwayat'])->name('history');
+        // Transaksi (keranjang + pembayaran)
+        Route::get('/transaksi', [Kasir\TransaksiController::class, 'index'])->name('cart.index');
+        Route::patch('/transaksi/{keranjang}', [Kasir\TransaksiController::class, 'update'])->name('cart.update');
+        Route::delete('/transaksi/{keranjang}', [Kasir\TransaksiController::class, 'remove'])->name('cart.remove');
+        Route::post('/transaksi/bayar', [Kasir\TransaksiController::class, 'checkout'])->name('cart.checkout');
+
+        // Riwayat
+        Route::get('/riwayat', [Kasir\RiwayatController::class, 'index'])->name('history');
     });
 });
