@@ -21,6 +21,7 @@
         tab: @js(old('usertype') === 'kasir' ? 'k' : 'a'),
         u: @js(old('username', '')),
         p: '',
+        lihat: false,
         pick(t) { this.tab = t; }
     }">
         <form method="POST" action="{{ route('login.attempt') }}" data-login class="glass lg flex flex-col justify-center gap-3.5 p-7">
@@ -37,7 +38,15 @@
                 <input name="username" x-model="u" class="field !border-transparent !bg-soft" autocomplete="username" autofocus>
             </label>
             <label class="label">Password
-                <input name="password" type="password" x-model="p" class="field !border-transparent !bg-soft" autocomplete="current-password">
+                <span class="relative block">
+                    <input name="password" type="password" :type="lihat ? 'text' : 'password'" x-model="p" class="field !border-transparent !bg-soft w-full !pr-12" autocomplete="current-password">
+                    <button type="button" @click.prevent="lihat = !lihat" class="absolute inset-y-0 right-3 cursor-pointer text-muted" aria-label="Lihat atau sembunyikan password">
+                        <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                            <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>
+                            <path x-show="!lihat" d="M4 4l16 16"/>
+                        </svg>
+                    </button>
+                </span>
             </label>
 
             @if ($errors->any())
