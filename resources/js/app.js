@@ -69,6 +69,12 @@ Alpine.data('crudForm', (cfg) => ({
 
     previewFile(event) {
         const file = event.target.files?.[0];
+        if (file && !file.type.startsWith('image/')) {
+            this.err = 'File harus berupa gambar.';
+            event.target.value = '';
+            return;
+        }
+        this.err = '';
         this.preview = file ? URL.createObjectURL(file) : (this.data.image_url ?? null);
     },
 

@@ -21,20 +21,31 @@ class LayananController extends Controller
 
     public function store(Request $request)
     {
-        Layanan::create($this->validasi($request));
+        $data = $this->validasi($request);
+        $layanan = Layanan::create(collect($data)->except('image')->all());
+
+        if ($request->hasFile('image')) {
+            $layanan->simpanFoto($request->file('image'));
+        }
 
         return redirect()->route('admin.layanan.index')->with('toast', 'Berhasil ditambahkan');
     }
 
     public function update(Request $request, Layanan $layanan)
     {
-        $layanan->update($this->validasi($request));
+        $data = $this->validasi($request);
+        $layanan->update(collect($data)->except('image')->all());
+
+        if ($request->hasFile('image')) {
+            $layanan->simpanFoto($request->file('image'));
+        }
 
         return redirect()->route('admin.layanan.index')->with('toast', 'Perubahan berhasil disimpan');
     }
 
     public function destroy(Layanan $layanan)
     {
+        $layanan->hapusFoto();
         $layanan->delete();
 
         return redirect()->route('admin.layanan.index')->with('toast', 'Berhasil dihapus');
@@ -46,11 +57,14 @@ class LayananController extends Controller
             'nama_layanan' => ['required', 'string', 'max:100'],
             'harga' => ['required', 'integer', 'min:0'],
             'satuan' => ['required', 'string', 'max:30'],
+            'image' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp,gif', 'max:2048'],
         ], [
             'nama_layanan.required' => 'Nama layanan wajib diisi.',
             'harga.required' => 'Harga wajib diisi.',
             'harga.integer' => 'Harga harus berupa angka.',
             'satuan.required' => 'Satuan wajib diisi.',
+            'image.image' => 'File harus berupa gambar.',
+            'image.max' => 'Ukuran foto maksimal 2 MB.',
         ]);
     }
 }
