@@ -3,7 +3,7 @@
 @section('heading', 'Struk')
 
 @section('content')
-    <section class="glass pad mx-auto w-full max-w-md">
+    <section data-struk class="struk glass pad mx-auto w-full max-w-md">
         <div class="text-center">
             <b class="text-lg">Fotokopi Cahaya Surya</b>
             <div class="text-muted">{{ $transaksi->kode }}</div>

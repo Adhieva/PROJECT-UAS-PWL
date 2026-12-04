@@ -12,7 +12,9 @@
         'check' => 'M5 12.5l4.5 4.5L19 7.5',
         'trash' => 'M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3',
         'out' => 'M9 21H5V3h4M16 17l5-5-5-5M21 12H9',
+        'moon' => 'M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z',
+        'cash' => 'M3 7h18v11H3zM12 15a2.5 2.5 0 100-5 2.5 2.5 0 000 5M6 10v.01M18 15v.01',
         'search' => 'M11 19a8 8 0 100-16 8 8 0 000 16M21 21l-4.3-4.3',
     ];
 @endphp
-<svg viewBox="0 0 24 24" {{ $attributes->merge(['class' => 'size-5 flex-none fill-none stroke-current', 'stroke-width' => '1.8', 'stroke-linecap' => 'round', 'stroke-linejoin' => 'round']) }}><path d="{{ $paths[$name] ?? '' }}"/></svg>
+<svg viewBox="0 0 24 24" {{ $attributes->merge(['class' => 'size-5 flex-none fill-none stroke-current', 'stroke-width' => '1.8', 'stroke-linecap' => 'round', 'stroke-linejoin' => 'round']) }}><path pathLength="1" d="{{ $paths[$name] ?? '' }}"/></svg>

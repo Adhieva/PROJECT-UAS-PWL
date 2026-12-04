@@ -9,28 +9,21 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
+    <script>try{var t=localStorage.getItem('cs-theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
-<body>
-<div class="login-page flex min-h-screen flex-col gap-[3vh] px-5 py-[22px] md:gap-[6vh]"
-    x-data="{
-        tab: 'a',
+<body class="is-login">
+@include('partials.latar')
+@include('partials.login-printer')
+<div id="spot" class="spot" aria-hidden="true"></div>
+<button type="button" data-tema class="thm-l" aria-label="Ganti tema terang atau gelap" title="Tema"><x-icon name="moon" /></button>
+
+<div class="ls" x-data="{
+        tab: @js(old('usertype') === 'kasir' ? 'k' : 'a'),
         u: @js(old('username', '')),
         p: '',
         pick(t) { this.tab = t; }
     }">
-    <div class="relative flex items-center gap-2.5">
-        <i class="grid size-9 place-items-center rounded-xl bg-linear-to-br from-accent to-navon text-[13px] font-extrabold not-italic text-white">CS</i>
-        <b>Fotokopi Cahaya Surya</b>
-    </div>
-
-    <div class="relative mx-auto grid w-full max-w-[1040px] items-center gap-5 md:grid-cols-[1fr_400px] md:gap-10">
-        <div>
-            <small class="font-bold tracking-[.2em] text-muted">SELAMAT DATANG DI</small>
-            <h1 class="brand-title !my-2.5 !mb-3.5 !pb-2 !text-[46px] !leading-[1.05] !tracking-[-.04em] md:!text-[76px]">Cahaya<br>Surya</h1>
-            <p class="font-semibold text-muted">Fotokopi · Alat tulis · Cash</p>
-        </div>
-
-        <form method="POST" action="{{ route('login.attempt') }}" class="glass flex flex-col justify-center gap-3.5 p-7">
+        <form method="POST" action="{{ route('login.attempt') }}" data-login class="glass lg flex flex-col justify-center gap-3.5 p-7">
             @csrf
             <input type="hidden" name="usertype" :value="tab === 'a' ? 'admin' : 'kasir'">
             <h2 class="!text-[22px]">Masuk ke akun</h2>
@@ -48,14 +41,11 @@
             </label>
 
             @if ($errors->any())
-                <div class="font-semibold text-danger">{{ $errors->first() }}</div>
+                <div data-gagal class="font-semibold text-danger">{{ $errors->first() }}</div>
             @endif
 
             <button type="submit" class="btn min-h-[46px] bg-linear-to-r from-accent to-navon !text-white">Masuk</button>
-            @if (app()->isLocal())
-            @endif
         </form>
-    </div>
 </div>
 </body>
 </html>

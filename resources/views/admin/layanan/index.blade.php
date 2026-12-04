@@ -20,12 +20,12 @@
 
         <section class="glass">
             @forelse ($daftarLayanan as $l)
-                <div class="list-row">
+                <div class="list-row row-hover">
                     <span class="grid size-[52px] place-items-center overflow-hidden rounded-[14px] bg-soft text-center text-[10px]">
                         @if ($l->image_url)
                             <img src="{{ $l->image_url }}" alt="{{ $l->nama_layanan }}" class="h-full w-full object-cover">
                         @else
-                            Belum ada
+                            <x-ilustrasi-layanan :nama="$l->nama_layanan" />
                         @endif
                     </span>
                     <div class="min-w-[180px] flex-1"><b>{{ $l->nama_layanan }}</b></div>
@@ -36,7 +36,7 @@
                         @click="askDelete({{ Js::from($l->nama_layanan) }}, '{{ route('admin.layanan.destroy', $l) }}')">Hapus</button>
                 </div>
             @empty
-                <div class="list-row text-muted">Data tidak ditemukan.</div>
+                <x-kosong judul="Data tidak ditemukan." teks="Coba kata kunci lain atau tambah data baru." />
             @endforelse
         </section>
 

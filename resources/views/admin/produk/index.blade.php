@@ -22,7 +22,7 @@
 
         <section class="glass">
             @forelse ($products as $p)
-                <div class="list-row">
+                <div class="list-row row-hover">
                     <x-thumb :product="$p" />
                     <div class="min-w-[180px] flex-1">
                         <b>{{ $p->nama_produk }}</b>
@@ -35,7 +35,7 @@
                         @click="askDelete({{ Js::from($p->nama_produk) }}, '{{ route('admin.products.destroy', $p) }}')">Hapus</button>
                 </div>
             @empty
-                <div class="list-row text-muted">Data tidak ditemukan.</div>
+                <x-kosong judul="Data tidak ditemukan." teks="Coba kata kunci lain atau tambah data baru." />
             @endforelse
             {{ $products->links('pagination.custom') }}
         </section>
