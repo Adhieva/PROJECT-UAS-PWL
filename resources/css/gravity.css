@@ -330,7 +330,10 @@ body{background:radial-gradient(55% 45% at 8% 0,var(--ga),transparent),radial-gr
 .bar-fill::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.6) 50%,transparent 70%);transform:translateX(-100%);animation:shim 2.8s ease-in-out infinite}
 @keyframes shim{0%{transform:translateX(-100%)}60%,100%{transform:translateX(100%)}}
 .lift{transition:transform .2s,box-shadow .2s}.lift:hover{transform:translateY(-3px)}
-.row-hover{transition:background-color .25s,transform .25s}.row-hover:hover{background:var(--soft);transform:translateX(3px);border-radius:14px}
+.row-hover{transition:background-color .25s,transform .25s}.row-hover:hover{background:var(--soft)}
+.row-hover:first-child{border-radius:23px 23px 0 0}
+.row-hover:last-child{border-radius:0 0 23px 23px}
+.row-hover:only-child{border-radius:23px}
 .btn,.btn-outline,.btn-danger{transition:transform .15s,filter .15s,background-color .2s}.btn:active,.btn-outline:active,.btn-danger:active{transform:scale(.97)}
 .modal-card{animation:pop .28s cubic-bezier(.2,.9,.3,1.2)}
 @media(max-width:759px){.modal-card{animation-name:sheet}}
@@ -343,3 +346,9 @@ body.bye main,body.bye .pill{opacity:0;transition:opacity .3s}
 @keyframes print{from{clip-path:inset(0 0 100% 0);transform:translateY(-34px)}to{clip-path:inset(0 0 0 0);transform:none}}
 #cf{position:fixed;inset:0;width:100%;height:100%;z-index:45;pointer-events:none}
 @media print{.bgfx,.wel,#cf{display:none!important}body{background:#fff!important;color:#000}*{animation:none!important}}
+
+/* jarak teks di bawah "Cahaya Surya" */
+.lh .lt2 p { margin-top: 18px; }
+
+/* sembunyikan ikon mata bawaan Edge */
+input::-ms-reveal { display: none; }
