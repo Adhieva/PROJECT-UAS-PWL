@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Storage;
 
@@ -44,5 +45,21 @@ class Layanan extends Model
         $path = $this->pathFoto();
 
         return $path ? asset('storage/'.$path).'?v='.Storage::disk('public')->lastModified($path) : null;
+    }
+
+
+    protected function name(): Attribute
+    {
+        return Attribute::get(fn () => $this->nama_layanan);
+    }
+
+    protected function price(): Attribute
+    {
+        return Attribute::get(fn () => $this->harga);
+    }
+
+    protected function unit(): Attribute
+    {
+        return Attribute::get(fn () => $this->satuan);
     }
 }

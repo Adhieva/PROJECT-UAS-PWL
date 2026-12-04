@@ -15,6 +15,10 @@ class Kasir
      */
     public function handle(Request $request, Closure $next): Response
     {
+        if ($request->user()?->usertype !== 'kasir') {
+            abort(403, 'Halaman ini khusus kasir.');
+        }
+
         return $next($request);
     }
 }

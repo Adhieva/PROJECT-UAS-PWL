@@ -5,10 +5,10 @@
             ['Produk', 'admin.products.index', 'box', 'admin.products.*'],
             ['Layanan', 'admin.layanan.index', 'print', 'admin.layanan.*'],
             ['Kasir', 'admin.kasir.index', 'users', 'admin.kasir.*'],
-            ['Laporan', 'admin.report.index', 'chart', 'admin.report.*'],
+            ['Laporan', 'admin.laporan.index', 'chart', 'admin.laporan.*'],
         ]
         : [
-            ['Katalog', 'kasir.catalog', 'bag', 'kasir.catalog'],
+            ['Katalog', 'kasir.katalog', 'bag', 'kasir.katalog'],
             ['Transaksi', 'kasir.cart.index', 'cart', 'kasir.cart.*'],
             ['Riwayat', 'kasir.history', 'clock', 'kasir.history'],
         ];

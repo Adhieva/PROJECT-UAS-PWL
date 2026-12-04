@@ -7,7 +7,7 @@
         $cfg = [
             'storeUrl' => route('admin.products.store'),
             'catUrl' => route('admin.categories.store'),
-            'blank' => ['name' => '', 'category_id' => '', 'price' => '', 'stock' => ''],
+            'blank' => ['nama_produk' => '', 'kategori_id' => '', 'harga' => '', 'stock' => '', 'image_url' => null],
             'categories' => $categories,
             'old' => session()->hasOldInput() ? collect(old())->except(['_token'])->all() : null,
             'errorMessage' => $errors->any() ? $errors->first() : '',
@@ -25,14 +25,14 @@
                 <div class="list-row">
                     <x-thumb :product="$p" />
                     <div class="min-w-[180px] flex-1">
-                        <b>{{ $p->name }}</b>
-                        <div class="text-muted">{{ $p->category->name }} · Stok {{ $p->stock }}</div>
+                        <b>{{ $p->nama_produk }}</b>
+                        <div class="text-muted">{{ $p->category?->nama_kategori ?? 'Tanpa kategori' }} · Stok {{ $p->stock }}</div>
                     </div>
-                    <b>{{ rupiah($p->price) }}</b>
+                    <b>{{ rupiah($p->harga) }}</b>
                     <button type="button" class="btn-outline"
-                        @click="edit({{ Js::from(['name' => $p->name, 'category_id' => $p->category_id, 'price' => $p->price, 'stock' => $p->stock, 'image_url' => $p->image_url]) }}, '{{ route('admin.products.update', $p) }}')">Edit</button>
+                        @click="edit({{ Js::from(['nama_produk' => $p->nama_produk, 'kategori_id' => $p->kategori_id, 'harga' => $p->harga, 'stock' => $p->stock, 'image_url' => $p->image_url]) }}, '{{ route('admin.products.update', $p) }}')">Edit</button>
                     <button type="button" class="btn-danger"
-                        @click="askDelete({{ Js::from($p->name) }}, '{{ route('admin.products.destroy', $p) }}')">Hapus</button>
+                        @click="askDelete({{ Js::from($p->nama_produk) }}, '{{ route('admin.products.destroy', $p) }}')">Hapus</button>
                 </div>
             @empty
                 <div class="list-row text-muted">Data tidak ditemukan.</div>
@@ -43,11 +43,11 @@
         {{-- Modal tambah / edit --}}
         <x-crud-modal label="produk">
             <label class="label">Nama produk
-                <input name="name" x-model="data.name" class="field">
+                <input name="nama_produk" x-model="data.nama_produk" class="field">
             </label>
 
             <label class="label">Kategori
-                <select name="category_id" x-model="data.category_id" class="field">
+                <select name="kategori_id" x-model="data.kategori_id" class="field">
                     <option value="">Pilih kategori</option>
                     <template x-for="c in categories" :key="c.id">
                         <option :value="c.id" x-text="c.name"></option>
@@ -60,14 +60,15 @@
             </div>
 
             <label class="label">Harga (Rp)
-                <input name="price" x-model="data.price" @input="digits('price')" inputmode="numeric" autocomplete="off" class="field">
+                <input name="harga" x-model="data.harga" @input="digits('harga')" inputmode="numeric" autocomplete="off" class="field">
             </label>
             <label class="label">Stok
                 <input name="stock" x-model="data.stock" @input="digits('stock')" inputmode="numeric" autocomplete="off" class="field">
             </label>
 
             <label class="label">Gambar produk
-                <input type="file" name="image" accept="image/*" @change="previewFile($event)" class="field !p-2.5">
+                <input type="file" name="image" accept="image/*" @change="previewFile($event)"
+                    class="field !p-2.5 file:mr-3 file:cursor-pointer file:rounded-full file:border-0 file:bg-soft file:px-3.5 file:py-1 file:font-semibold file:text-ink">
             </label>
             <template x-if="preview">
                 <img :src="preview" alt="Pratinjau" class="h-[150px] w-full rounded-[14px] bg-soft object-contain">
