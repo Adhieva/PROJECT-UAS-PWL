@@ -7,6 +7,6 @@
     @if ($product->image_url)
         <img src="{{ $product->image_url }}" alt="{{ $product->name }}" @class(['h-full w-full', 'object-cover' => ! $large, 'object-contain' => $large])>
     @else
-        Belum ada
+        <x-ilustrasi :nama="$product->name ?? $product->nama_produk ?? ''" :kategori="$product->category?->name ?? $product->category?->nama_kategori ?? ''" />
     @endif
 </span>

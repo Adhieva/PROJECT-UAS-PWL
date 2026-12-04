@@ -8,7 +8,7 @@
         <section class="glass min-w-0 flex-[2_1_360px]">
             <h2 class="px-[18px] pb-1 pt-4">Keranjang</h2>
             @forelse ($items as $c)
-                <div class="list-row">
+                <div class="list-row row-hover">
                     <div class="min-w-[140px] flex-1">
                         <b>{{ $c->nama }}</b>
                         <div class="text-muted">{{ rupiah($c->harga) }} / {{ $c->satuan ?? 'pcs' }}</div>
@@ -31,7 +31,7 @@
                     </form>
                 </div>
             @empty
-                <div class="list-row text-muted">Keranjang kosong. Tambahkan item dari katalog.</div>
+                <x-kosong jenis="cart" judul="Keranjang kosong." teks="Tambahkan item dari katalog." />
             @endforelse
             <div class="list-row">
                 <a href="{{ route('kasir.katalog') }}" class="btn-outline">Tambah item</a>
@@ -39,7 +39,7 @@
         </section>
 
         {{-- Pembayaran --}}
-        <form method="POST" action="{{ route('kasir.cart.checkout') }}" class="glass pad min-w-0 flex-[1_1_280px]"
+        <form method="POST" action="{{ route('kasir.cart.checkout') }}" data-bayar class="glass pad min-w-0 flex-[1_1_280px]"
               x-data="{ total: {{ (int) $total }}, paid: '{{ old('paid') }}', get diff() { return (Number(this.paid) || 0) - this.total; } }">
             @csrf
             <h2>Pembayaran</h2>

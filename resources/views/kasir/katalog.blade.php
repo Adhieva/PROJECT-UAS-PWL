@@ -13,14 +13,15 @@
         <a href="{{ route('kasir.katalog', ['tab' => 's', 'q' => $q]) }}" @class(['btn' => $tab === 's', 'btn-outline' => $tab !== 's'])>Layanan fotokopi</a>
     </div>
 
-    <div class="grid grid-cols-[repeat(auto-fill,minmax(min(100%,190px),1fr))] items-stretch gap-3.5">
+    <div class="cards grid grid-cols-[repeat(auto-fill,minmax(min(100%,190px),1fr))] items-stretch gap-3.5">
         @if ($tab === 's')
             @forelse ($services as $s)
-                <form method="POST" action="{{ route('kasir.cart.add') }}" class="glass flex h-full flex-col gap-2 p-3.5"
+                <form method="POST" action="{{ route('kasir.cart.add') }}" class="glass pc lift flex h-full flex-col gap-2 p-3.5"
                       x-data="{ qty: 1, price: {{ $s->price }} }">
                     @csrf
                     <input type="hidden" name="kind" value="s">
                     <input type="hidden" name="id" value="{{ $s->id }}">
+                    <span class="sv grid h-[120px] w-full place-items-center rounded-[14px] bg-soft"><x-ilustrasi-layanan :nama="$s->name" /></span>
                     <b class="min-h-[2.9em]">{{ $s->name }}</b>
                     <b class="text-accent">{{ rupiah($s->price) }}/{{ $s->unit }}</b>
                     <label class="label">Jumlah {{ $s->unit }}
@@ -30,11 +31,11 @@
                     <button type="submit" class="btn mt-auto" aria-label="Tambah ke keranjang">+ <x-icon name="cart" /></button>
                 </form>
             @empty
-                <p class="text-muted">Layanan tidak ditemukan.</p>
+                <x-kosong judul="Layanan tidak ditemukan." teks="Coba kata kunci lain." />
             @endforelse
         @else
             @forelse ($products as $p)
-                <form method="POST" action="{{ route('kasir.cart.add') }}" class="glass flex h-full flex-col gap-2 p-3.5">
+                <form method="POST" action="{{ route('kasir.cart.add') }}" class="glass pc lift flex h-full flex-col gap-2 p-3.5">
                     @csrf
                     <input type="hidden" name="kind" value="p">
                     <input type="hidden" name="id" value="{{ $p->id }}">
@@ -48,7 +49,7 @@
                     </button>
                 </form>
             @empty
-                <p class="text-muted">Produk tidak ditemukan.</p>
+                <x-kosong judul="Produk tidak ditemukan." teks="Coba kata kunci lain." />
             @endforelse
         @endif
     </div>

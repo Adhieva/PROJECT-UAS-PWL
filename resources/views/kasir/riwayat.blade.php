@@ -3,5 +3,5 @@
 @section('heading', 'Riwayat')
 
 @section('content')
-    @include('partials.daftar-penjualan', ['showMethod' => true])
+    @include('partials.daftar-penjualan')
 @endsection

@@ -1,4 +1,5 @@
 import Alpine from 'alpinejs';
+import './gravity';
 
 window.Alpine = Alpine;
 

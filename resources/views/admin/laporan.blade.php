@@ -9,13 +9,9 @@
 
 @section('content')
     {{-- Ringkasan penjualan: hari ini, minggu ini, bulan ini --}}
-    <div class="grid grid-cols-[repeat(auto-fill,minmax(min(100%,190px),1fr))] gap-3.5">
+    <div class="cards grid grid-cols-[repeat(auto-fill,minmax(min(100%,190px),1fr))] gap-3.5">
         @foreach ($ringkasan as $r)
-            <div class="glass stat">
-                <span class="text-muted">Penjualan {{ strtolower($r['label']) }}</span>
-                <b class="text-[22px] font-extrabold">{{ $rp($r['total']) }}</b>
-                <span class="text-muted">{{ $r['jumlah'] }} transaksi</span>
-            </div>
+            <x-stat :label="'Penjualan '.strtolower($r['label'])" :nilai="$rp($r['total'])" :ket="$r['jumlah'].' transaksi'" />
         @endforeach
     </div>
 
@@ -29,13 +25,10 @@
         <a href="{{ route('admin.laporan.excel', ['periode' => $periode]) }}" class="btn">Export Excel</a>
     </div>
 
-    <div class="grid grid-cols-[repeat(auto-fill,minmax(min(100%,190px),1fr))] gap-3.5">
-        @foreach ([['Total penjualan', $rp($totalPenjualan)], ['Jumlah transaksi', $jumlahTransaksi], ['Cash', $rp($totalCash)]] as [$label, $nilai])
-            <div class="glass stat">
-                <span class="text-muted">{{ $label }}</span>
-                <b class="text-[22px] font-extrabold">{{ $nilai }}</b>
-            </div>
-        @endforeach
+    <div class="cards grid grid-cols-[repeat(auto-fill,minmax(min(100%,190px),1fr))] gap-3.5">
+        <x-stat label="Total penjualan" :nilai="$rp($totalPenjualan)" />
+        <x-stat label="Jumlah transaksi" :nilai="$jumlahTransaksi" ikon="cart" warna="ungu" />
+        <x-stat label="Cash" :nilai="$rp($totalCash)" ikon="cash" warna="daun" />
     </div>
 
     {{-- Grafik penjualan per hari --}}
@@ -45,12 +38,12 @@
             <div class="flex items-center gap-2.5">
                 <span class="w-12 flex-none">{{ $baris['label'] }}</span>
                 <div class="h-3.5 flex-1 rounded-lg bg-soft">
-                    <div class="h-full rounded-lg bg-accent" style="width: {{ round($baris['total'] / $maks * 100) }}%"></div>
+                    <div class="bar-fill h-full rounded-lg bg-linear-to-r from-accent to-navon" style="width: {{ round($baris['total'] / $maks * 100) }}%"></div>
                 </div>
                 <b class="min-w-[88px] text-right">{{ $rp($baris['total']) }}</b>
             </div>
         @empty
-            <p class="text-muted">Belum ada data penjualan.</p>
+            <x-kosong jenis="receipt" judul="Belum ada data penjualan." />
         @endforelse
     </section>
 
@@ -58,13 +51,13 @@
     <section class="glass">
         <h2 class="px-[18px] pb-1 pt-4">Produk terjual ({{ strtolower($daftarPeriode[$periode]) }})</h2>
         @forelse ($produkTerjual as $p)
-            <div class="list-row">
+            <div class="list-row row-hover">
                 <div class="min-w-[220px] flex-1"><b>{{ $p->nama }}</b></div>
                 <span class="tag">{{ $p->total_qty }} {{ $p->satuan ?? 'pcs' }}</span>
                 <b>{{ $rp($p->pendapatan) }}</b>
             </div>
         @empty
-            <div class="list-row text-muted">Belum ada produk terjual.</div>
+            <x-kosong judul="Belum ada produk terjual." />
         @endforelse
     </section>
 
@@ -72,7 +65,7 @@
     <section class="glass">
         <h2 class="px-[18px] pb-1 pt-4">Riwayat transaksi</h2>
         @forelse ($transaksi as $t)
-            <div class="list-row">
+            <div class="list-row row-hover">
                 <div class="min-w-[220px] flex-1">
                     <b>{{ $t->kode }}</b>
                     <div class="text-muted">{{ $t->tanggal }} {{ $t->jam }} · Kasir {{ $t->kasir }}</div>
@@ -81,7 +74,7 @@
                 <b>{{ $rp($t->total) }}</b>
             </div>
         @empty
-            <div class="list-row text-muted">Belum ada transaksi.</div>
+            <x-kosong jenis="receipt" judul="Belum ada transaksi." teks="Transaksi akan muncul di sini." />
         @endforelse
         {{ $transaksi->links('pagination.custom') }}
     </section>

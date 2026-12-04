@@ -20,7 +20,7 @@
 
         <section class="glass">
             @forelse ($daftarKasir as $k)
-                <div class="list-row">
+                <div class="list-row row-hover">
                     <div class="min-w-[180px] flex-1">
                         <b>{{ $k->name }}</b>
                         <div class="text-muted">{{ '@'.$k->username }}</div>
@@ -32,7 +32,7 @@
                         @click="askDelete({{ Js::from($k->name) }}, '{{ route('admin.kasir.destroy', $k) }}')">Hapus</button>
                 </div>
             @empty
-                <div class="list-row text-muted">Data tidak ditemukan.</div>
+                <x-kosong judul="Data tidak ditemukan." teks="Coba kata kunci lain atau tambah data baru." />
             @endforelse
         </section>
 

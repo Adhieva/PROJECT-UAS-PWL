@@ -1,22 +1,12 @@
-{{-- Daftar riwayat transaksi. Variabel: $sales (paginator), $q, optional $showMethod, $method --}}
+{{-- Daftar riwayat transaksi. Variabel: $sales (paginator), $q --}}
 <div class="flex flex-wrap items-center gap-2.5">
-    <x-kotak-cari :q="$q" placeholder="Cari nomor transaksi, kasir, atau metode..." />
-    @if ($showMethod ?? false)
-        <form method="GET">
-            <input type="hidden" name="q" value="{{ $q }}">
-            <select name="method" class="field" onchange="this.form.submit()" aria-label="Metode">
-                @foreach (['Semua', 'Cash'] as $opt)
-                    <option @selected(($method ?? 'Semua') === $opt)>{{ $opt }}</option>
-                @endforeach
-            </select>
-        </form>
-    @endif
+    <x-search-box :q="$q" placeholder="Cari nomor transaksi, kasir, atau metode..." />
 </div>
 
 <section class="glass">
     <h2 class="px-[18px] pb-1 pt-4">Riwayat transaksi</h2>
     @forelse ($sales as $sale)
-        <div class="list-row">
+        <div class="list-row row-hover">
             <div class="min-w-[220px] flex-1">
                 <b>{{ $sale->kode }}</b>
                 <div class="text-muted">{{ $sale->tanggal->format('Y-m-d') }} {{ $sale->jam }} · Kasir {{ $sale->kasir }}</div>
@@ -26,7 +16,7 @@
             <a href="{{ route('receipt', $sale) }}" class="btn-outline">Lihat struk</a>
         </div>
     @empty
-        <div class="list-row text-muted">Belum ada transaksi.</div>
+        <x-kosong jenis="receipt" judul="Belum ada transaksi." teks="Transaksi akan muncul di sini." />
     @endforelse
     {{ $sales->links('pagination.custom') }}
 </section>
