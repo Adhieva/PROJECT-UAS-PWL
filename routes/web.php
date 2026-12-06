@@ -75,3 +75,12 @@ Route::middleware('auth')->group(function () {
         Route::get('/riwayat', [Kasir\RiwayatController::class, 'index'])->name('history');
     });
 });
+
+    Route::get('/storage/{path}', function (string $path) {
+        $base = realpath(storage_path('app/public'));
+        $file = realpath($base.'/'.$path);
+
+        abort_unless($file && str_starts_with($file, $base.DIRECTORY_SEPARATOR) && is_file($file), 404);
+
+        return response()->file($file);
+    })->where('path', '.*');
