@@ -21,17 +21,16 @@
     {{-- Header "pill" --}}
     <header class="glass pill sticky top-[calc(env(safe-area-inset-top,0px)+10px)] z-5 mx-auto mt-2.5 flex w-[calc(100%-24px)] max-w-[1040px] items-center gap-2 rounded-full! px-2.5 py-2 print:hidden">
         <div class="flex items-center gap-2.5 pl-1.5">
-            <i class="grid size-[34px] place-items-center rounded-full bg-linear-to-br from-accent to-navon text-xs font-extrabold not-italic text-white">CS</i>
-            <b>Fotokopi Cahaya Surya</b>
+            <a href="{{ route('profil') }}" @class(['btn-outline !w-11 !px-0', '!border-transparent !bg-btn !text-btn-text' => request()->routeIs('profil*')]) aria-label="Akun saya" title="Akun saya"><x-icon name="users" /></a>
+            <span class="hidden leading-tight md:block">
+                <b>{{ $user?->name ?? 'Admin' }}</b>
+                <small class="block text-muted">{{ ($user?->usertype ?? 'admin') === 'admin' ? 'Administrator' : 'Kasir' }}</small>
+            </span>
         </div>
         <nav class="hidden flex-1 justify-center gap-1 md:flex">
             @include('partials.nav', ['mobile' => false])
         </nav>
         <div class="ml-auto flex items-center gap-2.5 leading-tight md:ml-0">
-            <span class="hidden text-right md:block">
-                <b>{{ $user?->name ?? 'Admin' }}</b>
-                <small class="block text-muted">{{ ($user?->usertype ?? 'admin') === 'admin' ? 'Administrator' : 'Kasir' }}</small>
-            </span>
             <button type="button" data-tema class="btn-outline thm !w-11 !px-0" aria-label="Ganti tema terang atau gelap" title="Tema"><x-icon name="moon" /></button>
             <form method="POST" action="{{ route('logout') }}" data-logout>
                 @csrf

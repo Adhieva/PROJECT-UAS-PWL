@@ -1,6 +1,7 @@
 ﻿<?php
 
 use App\Http\Controllers\Admin;
+use App\Http\Controllers\ProfilController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\Kasir;
 use App\Http\Controllers\StrukController;
@@ -23,6 +24,11 @@ Route::middleware('guest')->group(function () {
 
 Route::middleware('auth')->group(function () {
     Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
+
+    // edit profil
+    Route::get('/akun', [ProfilController::class, 'edit'])->name('profil');
+    Route::put('/akun', [ProfilController::class, 'updateProfil'])->name('profil.update');
+    Route::put('/akun/password', [ProfilController::class, 'updatePassword'])->name('profil.password');
 
     // Struk: admin boleh semua, kasir hanya transaksinya sendiri (dicek di controller)
     Route::get('/struk/{transaksi}', [StrukController::class, 'show'])->name('receipt');
